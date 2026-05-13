@@ -9,7 +9,7 @@
 ## Структура проекта
 
 ```text
-стажка_csv/
+csvreader/
 ├── main.c
 ├── csv.c
 ├── csv.h
@@ -19,7 +19,6 @@
 ├── evaluator.h
 ├── table.c
 ├── table.h
-├── Makefile
 ├── README.md
 └── tests/
 ```
@@ -29,21 +28,15 @@
 Linux/macOS, gcc или clang:
 
 ```sh
-make
+gcc -std=c11 -Wall -Wextra -pedantic -o csvreader main.c csv.c parser.c evaluator.c table.c
 ./csvreader tests/example.csv
 ```
 
 Windows, MinGW:
 
 ```sh
-mingw32-make
+gcc -std=c11 -Wall -Wextra -pedantic -o csvreader.exe main.c csv.c parser.c evaluator.c table.c
 csvreader.exe tests\example.csv
-```
-
-Без `make` можно собрать вручную:
-
-```sh
-gcc -std=c11 -Wall -Wextra -pedantic -o csvreader main.c csv.c parser.c evaluator.c table.c
 ```
 
 ## Поведение при ошибках
