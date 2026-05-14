@@ -19,6 +19,7 @@ csvreader/
 ├── evaluator.h
 ├── table.c
 ├── table.h
+├── Makefile
 ├── README.md
 └── tests/
 ```
@@ -28,15 +29,21 @@ csvreader/
 Linux/macOS, gcc или clang:
 
 ```sh
-gcc -std=c11 -Wall -Wextra -pedantic -o csvreader main.c csv.c parser.c evaluator.c table.c
+make
 ./csvreader tests/example.csv
 ```
 
 Windows, MinGW:
 
 ```sh
-gcc -std=c11 -Wall -Wextra -pedantic -o csvreader.exe main.c csv.c parser.c evaluator.c table.c
+mingw32-make
 csvreader.exe tests\example.csv
+```
+
+Без `make` можно собрать вручную:
+
+```sh
+gcc -std=c11 -Wall -Wextra -pedantic -o csvreader main.c csv.c parser.c evaluator.c table.c
 ```
 
 ## Поведение при ошибках
